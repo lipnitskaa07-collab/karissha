@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Karisshanails — Маникюр и Педикюр</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --card-bg: rgba(255, 250, 248, 0.78);
+            --text-main: #4a3b35;
+            --text-muted: #7d685f;
+            --accent-dark: #8c6153;
+            --border-silk: rgba(255, 255, 255, 0.92);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-main);
+            background-color: #ead9d1;
+            background-image: url('silk.jpg'), linear-gradient(135deg, #f5eae4 0%, #e4cfc5 50%, #f1e3dc 100%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            line-height: 1.5;
+        }
+        .wrapper { width: 100%; max-width: 480px; padding: 36px 18px 60px; display: flex; flex-direction: column; gap: 24px; }
+        .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; }
+        header { text-align: center; }
+        .avatar {
+            width: 112px; height: 112px; margin: 0 auto 14px; border-radius: 50%;
+            background: linear-gradient(145deg, #fffaf7, #dec2b2);
+            border: 2px solid var(--border-silk);
+            box-shadow: 0 10px 25px rgba(138, 105, 92, 0.2);
+            overflow: hidden;
+        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        h1 { font-size: 2.45rem; line-height: 1.1; margin-bottom: 6px; }
+        .sub { font-size: 0.85rem; letter-spacing: 1.8px; text-transform: uppercase; color: var(--text-muted); }
+        .btn-3d {
+            display: block; width: 100%; padding: 16px 24px; margin-top: 20px;
+            background: linear-gradient(180deg, #cfa495 0%, #b38474 100%);
+            color: #fff; text-decoration: none; text-align: center; border-radius: 32px;
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.7rem; font-weight: 600;
+            border-top: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 6px 0 var(--accent-dark), 0 12px 22px rgba(138, 97, 83, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn-3d:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--accent-dark), 0 5px 12px rgba(138, 97, 83, 0.3); }
+        .card {
+            background: var(--card-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-silk); border-radius: 24px; padding: 24px 20px;
+            box-shadow: 0 12px 32px rgba(138, 102, 87, 0.12);
+        }
+        h2 { font-size: 2rem; text-align: center; margin-bottom: 16px; }
+        h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.55rem;
+            color: var(--accent-dark); margin: 20px 0 10px; padding-bottom: 4px;
+            border-bottom: 1px solid rgba(184, 140, 125, 0.3);
+        }
+        h3:first-of-type { margin-top: 4px; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .work {
+            aspect-ratio: 3 / 4; border-radius: 16px; background: linear-gradient(145deg, #efe2da, #d9bfb0);
+            border: 1px solid var(--border-silk); overflow: hidden;
+        }
+        .work img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        ul { list-style: none; }
+        li {
+            display: flex; justify-content: space-between; align-items: baseline;border-bottom: 1px dashed rgba(184, 140, 125, 0.38); padding: 9px 0;
+        }
+        li:last-child { border-bottom: none; }
+        .item-text { flex: 1; padding-right: 12px; }
+        .name { font-size: 0.93rem; font-weight: 500; display: block; }
+        .desc { font-size: 0.78rem; color: var(--text-muted); font-weight: 300; display: block; margin-top: 2px; }
+        .cost {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--accent-dark);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .info-p { font-size: 0.95rem; text-align: center; }
+        footer { text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<section class="card reveal">
+        <h2 class="serif">Портфолио</h2>
+        <div class="grid">
+            <div class="work"><img src="work1.jpg" alt="Работа 1"></div>
+            <div class="work"><img src="work2.jpg" alt="Работа 2"></div>
+        </div>
+    </section>
+
+    <section class="card reveal">
+        <h2 class="serif">Прайс</h2>
+        <h3>Маникюр</h3>
+        <ul>
+            <li class="reveal"><div class="item-text"><b class="name">1. Базовый</b><i class="desc">Маникюр + однотонное покрытие гель-лаком</i></div><b class="cost">65 BYN</b></li>
+            <li class="reveal"><div class="item-text"><b class="name">2. Наращивание</b><i class="desc">Маникюр + наращивание + однотонное покрытие</i></div><b class="cost">80 BYN</b></li>
+            <li class="reveal"><div class="item-text"><b class="name">3. Обновление</b><i class="desc">Маникюр + однотонное покрытие + снятие старого материала</i></div><b class="cost">80 BYN</b></li>
+            <li class="reveal"><div class="item-text"><b class="name">4. Полное обновление</b><i class="desc">Коррекция или наращивание + снятие + однотонное покрытие</i></div><b class="cost">85 BYN</b></li>
+        </ul>
+
+        <h3 class="reveal">Педикюр</h3>
+        <ul>
+            <li class="reveal"><div class="item-text"><b class="name">1. Педикюр Basic</b><i class="desc">Полная обработка + гель-лак</i></div><b class="cost">65 BYN</b></li>
+            <li class="reveal"><div class="item-text"><b class="name">2. Педикюр Care</b><i class="desc">Обработка трещин, натоптышей и других особенностей стоп + гель-лак</i></div><b class="cost">70 BYN</b></li>
+            <li class="reveal"><div class="item-text"><b class="name">3. Педикюр Light</b><i class="desc">Обработка пальчиков + гель-лак</i></div><b class="cost">55 BYN</b></li>
+        </ul>
+
+        <h3 class="reveal">Уход без покрытия</h3>
+        <ul>
+            <li class="reveal"><div class="item-text"><b class="name">Маникюр без покрытия</b></div><b class="cost">40 BYN</b></li>
+            <li class="reveal"><div class="item-text"><b class="name">Мужской маникюр</b></div><b class="cost">40 BYN</b></li>
+            <li class="reveal"><div class="item-text"><b class="name">Педикюр без покрытия</b></div><b class="cost">50 BYN</b></li>
+            <li class="reveal"><div class="item-text"><b class="name">Мужской педикюр</b></div><b class="cost">50 BYN</b></li>
+            <li class="reveal"><div class="item-text"><b class="name">Педикюр Light без покрытия</b></div><b class="cost">40 BYN</b></li>
+        </ul>
+
+        <h3 class="reveal">Дополнительно</h3>
+        <ul>
+            <li class="reveal"><div class="item-text"><b class="name">Снятие</b></div><b class="cost">15 BYN</b></li>
+            <li class="reveal"><div class="item-text"><b class="name">Градиент</b></div><b class="cost">10 BYN</b></li>
+            <li class="reveal"><div class="item-text"><b class="name">Дизайн (омбре, френч и т.д.)</b></div><b class="cost">5 BYN</b></li>
+            <li class="reveal"><div class="item-text"><b class="name">Достраивание стенок (+ клюющие)</b></div><b class="cost">5 BYN</b></li>
+        </ul>
+    </section>
+
+    <section class="card reveal">
+        <h2 class="serif">Инфо</h2>
+        <p class="info-p">Для записи в директ</p>
+        <a href="https://www.instagram.com/karisshanails?jplx=MXMyMDdwcTlsdzAzMQ==" class="btn-3d" target="_blank" rel="noopener noreferrer">запись</a>
+    </section>
+
+    <footer class="reveal">@karisshanails</footer>
+</main>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
